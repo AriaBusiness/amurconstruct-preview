@@ -78,7 +78,7 @@
     pmrem.dispose();
     // Real photographed skies (HDRI) replace the drawn ones as soon as they load.
     K().loadHDR(renderer, "kloofendal_48d_partly_cloudy_puresky", (r) => { if (r) { skyDay = r.background; envDay = r.env; applyNight(); } });
-    K().loadHDR(renderer, "rogland_clear_night", (r) => { if (r) { skyNight = r.background; envNight = r.env; applyNight(); } });
+    // The night sky (1.7 MB) is loaded only when night mode is first turned on — see applyNight().
 
     camera = new THREE.PerspectiveCamera(38, 1, 0.5, 800);
     camera.position.set(34, 20, 38);
@@ -150,8 +150,13 @@
     return true;
   }
 
+  let nightHdrRequested = false;
   function applyNight() {
     if (!scene) return;
+    if (night && !nightHdrRequested) {
+      nightHdrRequested = true;
+      K().loadHDR(renderer, "rogland_clear_night", (r) => { if (r) { skyNight = r.background; envNight = r.env; applyNight(); } });
+    }
     scene.background = (night ? skyNight : skyDay) || new THREE.Color(night ? "#0b1020" : "#e6ecf1");
     scene.environment = night ? envNight : envDay;
     scene.fog = night ? new THREE.Fog(K().lin("#0d121d"), 70, 200) : new THREE.Fog(K().lin("#dfe6ea"), 110, 260);
