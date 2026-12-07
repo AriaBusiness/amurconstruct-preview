@@ -1,0 +1,53 @@
+// Simple line icons (24×24, stroke = currentColor).
+(function () {
+  const P = {
+    key: '<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3m-3 3 3 3m-6 0 2 2"/>',
+    frame: '<path d="M3 21V10l9-7 9 7v11"/><path d="M3 21h18M8 21v-7h8v7M8 14l8 7M16 14l-8 7"/>',
+    brush: '<path d="M18 2 9 11l4 4 9-9z"/><path d="M9 11c-3 0-5 2-5 5 0 2-1 3-2 4 4 1 9 0 11-5"/>',
+    stairs: '<path d="M3 21h5v-5h5v-5h5V6h3"/>',
+    wine: '<path d="M8 2h8l-1 7a3 3 0 0 1-6 0zM12 12v8m-4 0h8"/>',
+    brick: '<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 10h18M3 15h18M9 5v5m6 0v5m-6 0v4"/>',
+    roofHip: '<path d="M2 14 8 7h8l6 7z"/><path d="M5 14v6h14v-6"/>',
+    roofGable: '<path d="M3 12 12 4l9 8"/><path d="M5 10v10h14V10"/>',
+    roofFlat: '<path d="M3 8h18M4 8v12h16V8"/><path d="M9 20v-5h6v5"/>',
+    roofTerrace: '<path d="M3 10h18M4 10v10h16V10M5 10V6m5 4V6m4 4V6m5 4V6M4 6h16"/>',
+    snow: '<path d="M12 2v20M4 7l16 10M20 7 4 17"/>',
+    star1: '<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    star2: '<path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/><circle cx="12" cy="12" r="1.5"/>',
+    star3: '<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+    pool: '<path d="M2 18c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M2 14c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M8 12V4a2 2 0 0 1 4 0m4 8V4a2 2 0 0 0-4 0m-4 3h8"/>',
+    car: '<path d="M3 16v-4l2-5h14l2 5v4z"/><path d="M3 12h18"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/>',
+    grill: '<path d="M4 9h16a8 8 0 0 1-16 0zM8 17l-2 5m10-5 2 5M9 2c-1 2 1 3 0 5m6-5c-1 2 1 3 0 5"/>',
+    gazebo: '<path d="M2 9 12 3l10 6z"/><path d="M5 9v12M19 9v12M9 15h6M12 15v6"/>',
+    sauna: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10M9 20v-6h6v6M3 20h18"/>',
+    terrace: '<path d="M2 8h20M4 8v12M20 8v12M2 20h20M4 14h16"/><path d="M8 14v6m4-6v6m4-6v6"/>',
+    fence: '<path d="M4 21V7l2-3 2 3v14M16 21V7l2-3 2 3v14M10 21V7l2-3 2 3v14M2 11h20M2 17h20"/>',
+    tree: '<path d="M12 22v-6"/><path d="M12 2 5 12h4l-3 4h12l-3-4h4z"/>',
+    drop: '<path d="M12 2s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>',
+    lamp: '<path d="M9 2h6l2 6H7zM12 8v14m-4 0h8"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4m4-4v4m-4 12v4m4-4v4M2 10h4m-4 4h4m12-4h4m-4 4h4"/>',
+    camera: '<path d="M3 7h12l4 3-4 3H3z"/><path d="M7 13v4H4m15-7h2"/>',
+    shield: '<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+    plug: '<path d="M7 2v5m6-5v5M5 7h10v4a5 5 0 0 1-10 0zM10 16v6"/><path d="M19 9l-2 4h3l-2 4"/>',
+    check: '<path d="m5 12 5 5L20 7"/>',
+    arrowL: '<path d="M15 18 9 12l6-6"/>',
+    arrowR: '<path d="m9 18 6-6-6-6"/>',
+    rotate: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>',
+    phone: '<path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    pin: '<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+    house: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>',
+    cube: '<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    door: '<path d="M5 21V4a1 1 0 0 1 1-1h9l4 2v16"/><path d="M3 21h18M13 12h.01"/>',
+    kids: '<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7m0 0-3 6m3-6 3 6M7 11h10"/>',
+    plan: '<rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 11h8V3M11 15v6M15 11h6"/>',
+    copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'
+  };
+  window.SAH = window.SAH || {};
+  SAH.icon = (name, size) =>
+    `<svg class="ico" width="${size || 24}" height="${size || 24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || P.house}</svg>`;
+})();
