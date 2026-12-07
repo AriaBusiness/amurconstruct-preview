@@ -119,15 +119,19 @@
 
   // ---- glTF models (Poly Haven, real-world metres) ----
   const modelCache = new Map();
+  // Decorative models (plants, stones, furniture) start loading a moment after the first one is asked for,
+  // so the house itself (walls, roof, ground textures and sky) gets the connection first.
+  let modelGate = null;
+  const waitGate = () => modelGate || (modelGate = new Promise((r) => setTimeout(r, 1500)));
   function loadModel(id) {
     if (!modelCache.has(id)) {
-      modelCache.set(id, new Promise((resolve) => {
+      modelCache.set(id, waitGate().then(() => new Promise((resolve) => {
         if (!THREE.GLTFLoader || !usePhotos) return resolve(null);
         new THREE.GLTFLoader().load("assets/ph/models/" + id + "/" + id + ".gltf", (g) => {
           g.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; if (o.material && o.material.map) o.material.map.anisotropy = maxAniso; } });
           resolve(g.scene);
         }, undefined, () => resolve(null));
-      }));
+      })));
     }
     return modelCache.get(id);
   }
